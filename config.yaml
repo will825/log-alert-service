@@ -1,0 +1,39 @@
+cooldown_sec: 10
+
+source: journal
+journalctl_args: ["-f", "-o", "short-iso", "--no-pager", "SYSLOG_IDENTIFIER=su", "SYSLOG_IDENTIFIER=sudo", "SYSLOG_IDENTIFIER=unix_chkpwd"]
+
+alerts_output: logs/alerts.jsonl
+
+patterns:
+  - name: sudo_auth_failure
+    level: warning
+    regex: "sudo:.*authentication failure"
+
+  - name: failed_password
+    level: warning
+    regex: "Failed password"
+
+  - name: invalid_user
+    level: warning
+    regex: "Invalid user"
+
+  - name: systemd_failed
+    level: critical
+    regex: "Failed to start"
+
+  - name: test_logger
+    level: info
+    regex: "logalert.*TEST: hello from logger"
+
+  - name: su_auth_failure
+    level: warning
+    regex: "pam_unix\\(su:auth\\): authentication failure"
+
+  - name: failed_su
+    level: warning
+    regex: "FAILED SU \\(to root\\)"
+
+  - name: unix_password_check_failed
+    level: warning
+    regex: "unix_chkpwd\\[.*\\]: password check failed"
